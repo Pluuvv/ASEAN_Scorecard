@@ -6,7 +6,9 @@ Dashboard BI yang menjawab satu pertanyaan bisnis:
 
 Proyek ini dibangun dengan pipeline sungguhan (API, ETL, database 3 lapis, scoring di SQL, dashboard Power BI), bukan sekadar impor CSV. Terkait SDG 8 (pekerjaan layak dan pertumbuhan ekonomi) dan SDG 9 (industri, inovasi, infrastruktur).
 
-**[Lihat PDF dashboard (6 halaman)](docs/ASEAN_scorecard.pdf)**
+**[Lihat dashboard interaktif online](https://pluuvv.github.io/ASEAN_Scorecard/)** · **[Lihat PDF dashboard (6 halaman)](docs/ASEAN_scorecard.pdf)**
+
+Versi web statis ada di `docs/` dan dihitung ulang di browser dari data World Bank API yang diambil 30 Desember 2026. Skor dapat bergeser beberapa persepuluh poin dari laporan Power BI karena revisi data.
 
 ![Simulator bobot](docs/simulator.gif)
 

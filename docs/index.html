@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEAN Market Opportunity Scorecard — Dashboard Interaktif</title>
+<meta name="description" content="Dashboard interaktif peluang pasar ASEAN: peringkat 10 negara, simulator bobot 8 indikator, profil negara, peta peluang digital, dan tren 2010–2025 dari World Bank Open Data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#ringkasan">
+      <span class="brand-mark" aria-hidden="true"></span>
+      ASEAN Scorecard
+    </a>
+    <nav class="topnav" aria-label="Tautan proyek">
+      <a href="https://github.com/Pluuvv/ASEAN_Scorecard" target="_blank" rel="noopener">GitHub</a>
+      <a href="ASEAN_scorecard.pdf" target="_blank" rel="noopener">PDF laporan</a>
+      <a href="https://pluuvv.github.io/Portofolio/" target="_blank" rel="noopener">Portofolio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Business Intelligence · World Bank Open Data</p>
+    <h1>Negara mana yang diprioritaskan untuk ekspansi e-commerce &amp; fintech di ASEAN?</h1>
+    <p class="lede">Dashboard interaktif 10 negara ASEAN: peringkat peluang pasar, simulator bobot 8 indikator, profil negara, peta peluang digital, dan tren 2010–2025. Versi web dari dashboard Power BI enam halaman.</p>
+    <div class="hero-facts" id="heroFacts" aria-label="Ringkasan cakupan data"></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Halaman dashboard">
+    <button type="button" role="tab" id="tab-ringkasan" aria-controls="panel-ringkasan" aria-selected="true" data-tab="ringkasan">Ringkasan</button>
+    <button type="button" role="tab" id="tab-simulator" aria-controls="panel-simulator" aria-selected="false" tabindex="-1" data-tab="simulator">Simulator Bobot</button>
+    <button type="button" role="tab" id="tab-profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1" data-tab="profil">Profil Negara</button>
+    <button type="button" role="tab" id="tab-peta" aria-controls="panel-peta" aria-selected="false" tabindex="-1" data-tab="peta">Peta Peluang</button>
+    <button type="button" role="tab" id="tab-tren" aria-controls="panel-tren" aria-selected="false" tabindex="-1" data-tab="tren">Tren</button>
+    <button type="button" role="tab" id="tab-metodologi" aria-controls="panel-metodologi" aria-selected="false" tabindex="-1" data-tab="metodologi">Metodologi</button>
+  </div>
+
+  <!-- ============ RINGKASAN ============ -->
+  <section class="panel" id="panel-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2>Peringkat peluang pasar</h2>
+          <span class="pill">Bobot default</span>
+        </div>
+        <p class="card-sub">Skor total 0–100 dari 8 indikator; skor dibagi total bobot indikator yang tersedia.</p>
+        <div id="rankingDefault" class="ranking" aria-label="Peringkat negara berdasarkan skor default"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Kualitas data per negara</h2>
+          <span class="pill">Nilai terbaru ≤ 2024</span>
+        </div>
+        <p class="card-sub">Negara tanpa satu indikator tidak dihukum nol: skornya dibagi bobot yang benar-benar terpakai.</p>
+        <div class="table-scroll">
+          <table class="data-table" id="qualityTable">
+            <thead>
+              <tr>
+                <th scope="col">Negara</th>
+                <th scope="col" class="num">Indikator</th>
+                <th scope="col" class="num">Bobot terpakai</th>
+                <th scope="col" class="num">Data terlama</th>
+                <th scope="col" class="num">Skor</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head"><h2>Temuan utama</h2></div>
+        <ul class="insight-list">
+          <li><strong>Singapura &amp; Malaysia terkunci di peringkat 1–2</strong> di semua skenario bobot yang diuji; Kamboja, Laos, dan Myanmar stabil di posisi bawah.</li>
+          <li><strong>Posisi 3–6 rapuh.</strong> Thailand, Brunei, Indonesia, dan Vietnam bergeser begitu bobot indikator diubah — baca sebagai satu kelompok, bukan peringkat pasti.</li>
+          <li><strong>Inklusi keuangan adalah gap terbesar Indonesia.</strong> Tanpa indikator kepemilikan rekening (Findex), Indonesia naik ke peringkat 3; saat bobot Findex dinaikkan ke 40, Indonesia turun ke peringkat 6.</li>
+          <li><strong>Brunei di peringkat 4 sebagian karena data Findex-nya tidak ada</strong> — skornya dihitung dari 7 indikator (bobot terpakai 85 dari 100).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>Rekomendasi</h2></div>
+        <ul class="insight-list">
+          <li><strong>Prioritas utama: Singapura dan Malaysia</strong> — peringkat 1–2 konsisten di semua skenario.</li>
+          <li><strong>Tier tengah (Thailand, Brunei, Indonesia, Vietnam):</strong> pilihan bergantung strategi; urutannya berubah saat bobot berubah.</li>
+          <li><strong>Indonesia cocok untuk fintech:</strong> pengguna internet jauh di atas kepemilikan rekening bank (sekitar 56%), dengan populasi terbesar di ASEAN.</li>
+          <li><strong>Kamboja dan Laos:</strong> gap digital besar, tetapi ukuran pasar kecil. Myanmar skor terendah dengan data paling lawas.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SIMULATOR ============ -->
+  <section class="panel" id="panel-simulator" role="tabpanel" aria-labelledby="tab-simulator" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Simulator bobot indikator</h2>
+          <p class="card-sub mb-0">Geser bobot tiap indikator (0–40). Skor dan peringkat dihitung ulang langsung; total bobot tidak harus 100 karena skor dibagi total bobot yang tersedia.</p>
+        </div>
+        <div class="preset-row" role="group" aria-label="Skenario bobot cepat">
+          <button type="button" class="btn ghost" id="presetDefault">Default</button>
+          <button type="button" class="btn ghost" id="presetNoFindex">Tanpa Findex</button>
+          <button type="button" class="btn ghost" id="presetFindex40">Findex 40</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sliders" id="sliders" aria-label="Pengatur bobot indikator"></div>
+        <div class="sim-result">
+          <div class="sim-total">
+            <span>Total bobot</span>
+            <strong id="totalWeight">100</strong>
+          </div>
+          <div id="rankingSim" class="ranking" aria-live="polite" aria-label="Peringkat negara berdasarkan bobot saat ini"></div>
+          <p class="footnote" id="simNote"></p>
+          <button type="button" class="btn" id="resetWeights">Reset ke bobot awal</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Tabel skor simulator</h2>
+        <span class="pill">Diperbarui langsung</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="simTable">
+          <thead>
+            <tr>
+              <th scope="col" class="num">Peringkat</th>
+              <th scope="col">Negara</th>
+              <th scope="col" class="num">Skor</th>
+              <th scope="col" class="num">Perubahan</th>
+              <th scope="col" class="num">Bobot terpakai</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFIL ============ -->
+  <section class="panel" id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Profil negara</h2>
+          <p class="card-sub mb-0">Skor per indikator (0–100) dibanding rata-rata ASEAN, memakai nilai terbaru ≤ 2024 dan bobot default.</p>
+        </div>
+        <div class="field">
+          <label for="profileCountry">Pilih negara</label>
+          <select id="profileCountry"></select>
+        </div>
+      </div>
+      <div class="grid-2 profile-grid">
+        <div>
+          <h3 class="mini-title">Skor per indikator vs rata-rata ASEAN</h3>
+          <div id="profileChart" class="profile-chart"></div>
+          <div class="legend-inline">
+            <span><i class="dot accent"></i><span id="legendCountry">Negara</span></span>
+            <span><i class="dot muted"></i>Rata-rata ASEAN</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="mini-title">Nilai terbaru &amp; kontribusi</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="profileTable">
+              <thead>
+                <tr>
+                  <th scope="col">Indikator</th>
+                  <th scope="col" class="num">Nilai</th>
+                  <th scope="col" class="num">Tahun</th>
+                  <th scope="col" class="num">Skor</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Ringkasan profil</h2></div>
+      <div class="kpi-grid kpi-grid-3" id="profileKpis"></div>
+    </div>
+  </section>
+
+  <!-- ============ PETA PELUANG ============ -->
+  <section class="panel" id="panel-peta" role="tabpanel" aria-labelledby="tab-peta" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Peta peluang digital</h2>
+          <p class="card-sub mb-0">Pengguna internet (% populasi) vs kepemilikan rekening bank (% dewasa 15+), nilai terbaru ≤ 2024. Ukuran gelembung = populasi.</p>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <div id="scatterChart"></div>
+      </div>
+      <div id="scatterNotes" class="note-row"></div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head"><h2>Cara membaca</h2></div>
+        <p class="card-sub">Makin ke kanan, makin banyak penduduk yang online. Makin ke atas, makin banyak yang punya rekening bank. Negara di kanan bawah punya pengguna internet tinggi tetapi kepemilikan rekening rendah — pasar fintech yang belum tergarap.</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2>Data kepemilikan rekening</h2></div>
+        <div id="findexList" class="findex-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ TREN ============ -->
+  <section class="panel" id="panel-tren" role="tabpanel" aria-labelledby="tab-tren" hidden>
+    <div class="card">
+      <div class="card-head wrap-head">
+        <div>
+          <h2>Tren indikator 2010–2025</h2>
+          <p class="card-sub mb-0">Pilih indikator dan negara. Data tahunan World Bank; titik yang tidak tersedia tidak dihubungkan.</p>
+        </div>
+        <div class="field">
+          <label for="trendIndicator">Indikator</label>
+          <select id="trendIndicator"></select>
+        </div>
+      </div>
+      <div class="chip-row" id="trendCountries" role="group" aria-label="Pilih negara untuk tren"></div>
+      <div class="chart-scroll">
+        <div id="trendChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METODOLOGI ============ -->
+  <section class="panel" id="panel-metodologi" role="tabpanel" aria-labelledby="tab-metodologi" hidden>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head"><h2>Metode scoring</h2></div>
+        <ol class="method-list">
+          <li><strong>Normalisasi min-max</strong> per indikator ke skala 0–1 di antara 10 negara.</li>
+          <li><strong>Transformasi log (ln)</strong> untuk GDP per kapita dan populasi, agar Singapura dan Indonesia tidak menekan negara lain ke angka nol.</li>
+          <li><strong>Inflasi dibalik</strong> (1 − skor): inflasi rendah bernilai tinggi.</li>
+          <li><strong>Skor total</strong> = Σ(skor × bobot) / Σ bobot indikator yang tersedia × 100. Negara tanpa data (Brunei untuk Findex) tidak dihukum nol.</li>
+        </ol>
+        <div class="formula" aria-label="Rumus skor total">
+          <span>skor<sub>negara</sub> = 100 ×</span>
+          <span class="frac"><span class="num">Σ (skor<sub>i</sub> × bobot<sub>i</sub>)</span><span class="den">Σ bobot<sub>i</sub> (tersedia)</span></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="weightTable">
+            <thead>
+              <tr>
+                <th scope="col">Indikator</th>
+                <th scope="col">Pilar</th>
+                <th scope="col" class="num">Bobot</th>
+                <th scope="col">Transformasi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="stack">
+        <article class="card">
+          <div class="card-head"><h2>Sumber &amp; cakupan data</h2></div>
+          <ul class="insight-list">
+            <li><strong>Sumber:</strong> World Bank Open Data API (gratis, tanpa API key), 8 indikator × 10 negara ASEAN.</li>
+            <li><strong>Tahun scoring:</strong> nilai terakhir yang tersedia per indikator–negara dengan tahun ≤ 2024.</li>
+            <li><strong>Tren:</strong> 2010–2025, seluruh data yang tersedia.</li>
+            <li><strong>Halaman ini:</strong> <span id="dataCoverage"></span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2>Keterbatasan</h2></div>
+          <ul class="insight-list">
+            <li><strong>Data tahunan, bukan live.</strong> Nilai proyek ada di modeling, scoring, dan analisis sensitivitas.</li>
+            <li><strong>Findex hanya tersedia di tahun survei.</strong> Brunei tidak punya data Findex; Myanmar memakai data lawas (inflasi 2019, internet 2020, Findex 2021).</li>
+            <li><strong>Inflasi Brunei negatif (deflasi, −0,39%).</strong> Rumus dibiarkan apa adanya sehingga Brunei mendapat skor inflasi terbaik.</li>
+            <li><strong>Bobot bersifat subjektif.</strong> Karena itu ada simulator dan uji sensitivitas.</li>
+            <li><strong>Versi web:</strong> angka dihitung ulang di browser dari data World Bank yang diambil 30 Desember 2026; revisi data dapat menggeser skor beberapa persepuluh poin dari laporan Power BI.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2>Artefak proyek</h2></div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Pluuvv/ASEAN_Scorecard" target="_blank" rel="noopener">Repo GitHub</a>
+            <a class="btn ghost" href="ASEAN_scorecard.pdf" target="_blank" rel="noopener">PDF dashboard (6 halaman)</a>
+            <a class="btn ghost" href="https://github.com/Pluuvv/ASEAN_Scorecard/blob/main/powerbi/asean_scorecard.pbix" target="_blank" rel="noopener">File Power BI (.pbix)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>ASEAN Market Opportunity Scorecard · Yanuar Arifin Ilham</span>
+    <span>
+      <a href="https://github.com/Pluuvv/ASEAN_Scorecard" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://pluuvv.github.io/Portofolio/" target="_blank" rel="noopener">Portofolio</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/yanuararifinilham" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
